@@ -1,19 +1,20 @@
 /* ==========================================================================
-   OraViz MCP showcase — warm neutral base, single desaturated accent.
+   OraViz MCP showcase — warm dark base, single desaturated accent.
    Display/body: Outfit. Code and numerals: JetBrains Mono.
    ========================================================================== */
 
 :root {
-  --bg: #faf9f7;
-  --bg-alt: #f3efea;
-  --ink: #1c1917;
-  --ink-2: #3f3a36;
-  --muted: #7c736c;
-  --line: rgba(28, 25, 23, 0.12);
-  --line-strong: rgba(28, 25, 23, 0.22);
+  color-scheme: dark;
+  --bg: #151210;
+  --bg-alt: #1d1916;
+  --ink: #f5f1ec;
+  --ink-2: #cdc4bb;
+  --muted: #a2978d;
+  --line: rgba(245, 241, 236, 0.13);
+  --line-strong: rgba(245, 241, 236, 0.26);
   --accent: #c74634;
-  --accent-deep: #9c3527;
-  --code-bg: #201c19;
+  --accent-deep: #f08b78;  /* accent for text and hover on the dark base */
+  --code-bg: #221d1a;
   --code-ink: #f2ede8;
   --code-dim: #a89f97;
   --sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -216,7 +217,7 @@ h1 em {
   color: #fff;
   border: 1px solid var(--accent);
 }
-.btn.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--bg); }
 .btn.ghost {
   background: transparent;
   color: var(--ink);
@@ -285,7 +286,7 @@ h1 em {
   font-size: 13px;
   line-height: 1.72;
   overflow-x: auto;
-  background: #f6f3ef;
+  background: var(--code-bg);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: var(--radius-btn);
@@ -311,12 +312,13 @@ h1 em {
   font-family: var(--mono);
 }
 
+/* The charts are drawn on white. Inverting lightness and keeping hue turns that white into the page's near-black. */
+.hero-fig img, .demo-chart, .fig-grid img { filter: invert(0.92) hue-rotate(180deg); }
+
 .hero-fig { margin: 0; }
 .hero-fig img {
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: transparent;
-  mix-blend-mode: multiply;
 }
 .hero-fig figcaption {
   margin-top: 12px;
@@ -388,7 +390,6 @@ h2 {
 .demo-chart {
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  mix-blend-mode: multiply;
 }
 
 /* ---------------------------------------------------------- benchmarks --- */
@@ -453,7 +454,6 @@ h2 {
 .fig-grid img {
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  mix-blend-mode: multiply;
 }
 .fig-grid figcaption {
   margin-top: 12px;
