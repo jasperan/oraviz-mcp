@@ -49,6 +49,8 @@ stdio uses local OS trust. See [SECURITY.md](SECURITY.md) for the security bound
 </tr>
 </table>
 
+[Your AI Agent Wants Your Data, Part 3](./notebooks/your_ai_agent_wants_your_data_part3.ipynb): give the agent a memory of each user while every login it holds stays unable to change the sales data.
+
 ## Why OraViz?
 
 - **Charts, not query dumps** -- `create_chart` renders bar, line, area, scatter, pie, histogram, and vector (PCA) charts with an Oracle-red palette and returns the PNG as MCP image content.
@@ -170,7 +172,7 @@ At the SQL prompt (admin use is limited to provisioning):
 ```sql
 CREATE USER oraviz IDENTIFIED BY "REPLACE_WITH_OWNER_SECRET"
   DEFAULT TABLESPACE USERS QUOTA 20M ON USERS;
-GRANT CREATE SESSION, CREATE TABLE TO oraviz;
+GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE TO oraviz;
 CREATE USER oraviz_reader IDENTIFIED BY "REPLACE_WITH_READER_SECRET";
 GRANT CREATE SESSION TO oraviz_reader;
 EXIT;
